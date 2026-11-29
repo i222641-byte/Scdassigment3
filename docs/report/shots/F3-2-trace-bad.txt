@@ -1,11 +1,13 @@
-# [F3-2-trace-bad] F3 trace during the bad release (collection rahbar_v3_c60)
-# 2026-11-27 02:33:35 UTC  (minikube, namespace rahbar)
+[F3-2-trace-bad] F3 trace during the bad release (collection rahbar_v3_c60)
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ scripts/release_demo.sh ask "What minimum CGPA is required to avoid academic warning?"
-$ kubectl exec -n rahbar api-95dd64d78-2x8z9 -- python -c '<POST /api/ask>'
+
+$ kubectl exec -n rahbar api-95dd64d78-2z58t -- python -c '<POST /api/ask>'
 {
- "trace_id": "65f5eab4d76249609ab0536752dc4a5a",
+ "trace_id": "0d2c4b78fda448d99c5614f0847131d0",
  "release": "v3-c60-bad",
  "collection": "rahbar_v3_c60",
  "answered_from_context": true,
@@ -30,10 +32,10 @@ $ kubectl exec -n rahbar api-95dd64d78-2x8z9 -- python -c '<POST /api/ask>'
  "cache": "bypass",
  "guardrails": []
 }
-$ kubectl logs -n rahbar api-95dd64d78-2x8z9 --tail=50 | grep '"kind": "trace"' | tail -1  (summarised)
+$ kubectl logs -n rahbar api-95dd64d78-2z58t --tail=50 | grep '"kind": "trace"' | tail -1  (summarised)
 {
- "trace_id": "65f5eab4d76249609ab0536752dc4a5a",
- "timestamp": "2026-11-27T02:33:39.309+00:00",
+ "trace_id": "0d2c4b78fda448d99c5614f0847131d0",
+ "timestamp": "2026-11-29T17:41:08.704+00:00",
  "release": "v3-c60-bad",
  "collection": {
   "name": "rahbar_v3_c60",
@@ -50,5 +52,9 @@ $ kubectl logs -n rahbar api-95dd64d78-2x8z9 --tail=50 | grep '"kind": "trace"' 
  "guardrails": []
 }
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

@@ -1,11 +1,10 @@
-# [D2-2] D2 trace tool rebuilding the exact context and prompt for a trace id - page 2/3
-# 2026-11-27 02:37:05 UTC  (minikube, namespace rahbar)
+[D2-2] D2 trace tool rebuilding the exact context and prompt for a trace id - page 2/3
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
-$ fold -w 230 docs/report/shots/_work/d2_tool.txt | sed -n '66,130p'
-academic warning: f) Must obtain written approval
-both theory and lab portions of
-BS/BBA programs 2.00 from their Head of Department
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ fold -w 230 docs/report/shots/_work/d2_tool.txt | sed -n '69,136p'
+
 the course.
 MS/MBA programs 2.50 for each course that they register,
 f) Fee is not refunded for withdrawn
@@ -68,6 +67,16 @@ List of Honors which shall be three, admission of the student in student must ha
 maintained in each campus at a
 the University is closed. courses shown for the first six
 prominent place to give recognition
+e) If after receiving warning, semesters in the study plan of
+to their distinguished performance.
+The Dean's list will be issued and CGPA improves and equals or his/her degree program. The
+displayed after each semester and a exceeds the required minimum, Head of Department can allow
+recognitioncertificate will be issued. the Warning Count is reset to zero. registration in cases where there
+Student's name is also placed on the
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

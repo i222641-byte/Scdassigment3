@@ -1,8 +1,10 @@
-# [B] B evaluation summary, all three levels (baseline, two seeded runs)
-# 2026-11-27 02:33:14 UTC  (minikube, namespace rahbar)
+[B] B evaluation summary, all three levels (baseline, two seeded runs)
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ cat eval/results/20261126T232355Z_baseline.md
+
 # RAGOps evaluation — baseline — 20261126T232355Z
 
 API `http://api` · release `v1-c400` · collection `rahbar_v1` · embed `nomic-embed-text` @ `0a109f422b47` · chunk 400/80 · top_k 5 · golden 33 questions · seed 42
@@ -40,5 +42,9 @@ API `http://api` · release `v1-c400` · collection `rahbar_v1` · embed `nomic-
 
 **p95 latency per stage (ms):** embed 81.746, generate 37727.116, guardrail 1.928, rerank 1.88, retrieve 25.63, rewrite 0.142, total 37792.758, validate 0.132
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

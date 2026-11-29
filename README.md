@@ -106,7 +106,7 @@ A student at FAST-NUCES asks whether they can register for a course after failin
 ### 1. Start the cluster (once)
 
 ```bash
-minikube start --driver=docker --cni=calico --memory=6144 --cpus=4
+minikube start --driver=docker --cni=calico --memory=6656 --cpus=4
 minikube addons enable metrics-server
 minikube addons enable ingress
 ```

@@ -1,0 +1,36 @@
+[F4-0] F4 metrics endpoint through kubectl port-forward
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ kubectl port-forward -n rahbar svc/api 8090:80 > /dev/null 2>&1 &
+
+[1] 111
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ sleep 4
+
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ curl -s localhost:8090/metrics > docs/report/shots/_work/f4_metrics.txt; wc -l docs/report/shots/_work/f4_metrics.txt; grep -c '^rahbar_' docs/report/shots/_work/f4_metrics.txt
+
+169 docs/report/shots/_work/f4_metrics.txt
+83
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ kill %1
+
+[1]+  Terminated                 kubectl port-forward -n rahbar svc/api 8090:80 > /dev/null 2>&1
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

@@ -1,0 +1,15 @@
+[A2-counts-0] A2 chunk count by document id (no orphans)
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ scripts/a2_demo.sh counts > docs/report/shots/_work/a2_counts.txt; wc -l docs/report/shots/_work/a2_counts.txt
+
+62 docs/report/shots/_work/a2_counts.txt
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

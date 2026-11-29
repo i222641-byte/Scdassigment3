@@ -1,0 +1,43 @@
+[F2-eval-2] F2 logs of a completed evaluation Job (kubectl apply -f k8s/eval-job.yaml) - page 2/2
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ fold -w 230 docs/report/shots/_work/f2_eval.txt | sed -n '69,136p'
+
+| e2e | latency_p50_ms | 2.086e+04 |
+| e2e | latency_p95_ms | 2.782e+04 |
+
+**Noise test** (seeded typos in ~30% of words of length >= 4 (swap/drop/duplicate), seed 42):
+
+| metric | clean | noisy | change |
+|---|---|---|---|
+| recall@3 | 0.8833 | 0.8167 | -0.0666 |
+| recall@5 | 0.9 | 0.85 | -0.05 |
+| mrr | 0.8333 | 0.7798 | -0.0535 |
+| ndcg@5 | 0.8414 | 0.7829 | -0.0585 |
+
+**Retrieval by category:** answerable: recall@5 0.9545, MRR 0.8561, hard: recall@5 0.75, MRR 0.7708
+
+**p95 latency per stage (ms):** embed 103.78, generate 27756.29, guardrail 1.19, rerank 1.45, retrieve 49.57, rewrite 0.07, total 27817.9, validate 0.18
+
+## Release gate: **PASS** (baseline `/ops/results/baseline.json`)
+
+| check | value | threshold | result |
+|---|---|---|---|
+| recall@5 drop vs baseline | 0.9 | >= 0.8750 - 0.02 = 0.8550 | pass |
+| faithfulness | 0.9231 | >= 0.8 | pass |
+| p95 latency (ms) | 27823.7 | <= 45000 | pass |
+| abstention correctness | 1.0 | >= 1.0 (baseline) | pass |
+| citation validity | 0.7857 | >= 0.7 | pass |
+| false abstention rate | 0.1333 | <= 0.4 | pass |
+
+results: /ops/results/20261129T173923Z_live.json
+RELEASE GATE: PASS
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

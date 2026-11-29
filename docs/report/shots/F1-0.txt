@@ -1,10 +1,16 @@
-# [F1-0] F1 kubectl get all,pvc,configmap,cronjob,job in namespace rahbar
-# 2026-11-27 02:37:33 UTC  (minikube, namespace rahbar)
+[F1-0] F1 kubectl get all,pvc,configmap,cronjob,job in namespace rahbar
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ kubectl get all,pvc,configmap,cronjob,job -n rahbar > docs/report/shots/_work/f1_get_all.txt; echo "exit status: $?"; wc -l docs/report/shots/_work/f1_get_all.txt
-exit status: 0
-77 docs/report/shots/_work/f1_get_all.txt
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+exit status: 0
+83 docs/report/shots/_work/f1_get_all.txt
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

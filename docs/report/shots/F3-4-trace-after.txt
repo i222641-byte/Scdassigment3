@@ -1,11 +1,13 @@
-# [F3-4-trace-after] F3 trace after the undo: previous collection and embedding version
-# 2026-11-27 02:34:17 UTC  (minikube, namespace rahbar)
+[F3-4-trace-after] F3 trace after the undo: previous collection and embedding version
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ scripts/release_demo.sh ask "What minimum CGPA is required to avoid academic warning?"
-$ kubectl exec -n rahbar api-6c5464c4b4-mrwcm -- python -c '<POST /api/ask>'
+
+$ kubectl exec -n rahbar api-6c5464c4b4-sm24d -- python -c '<POST /api/ask>'
 {
- "trace_id": "321210607b154855a79ab1aa0c21f46f",
+ "trace_id": "e0741905174e4a6e995f0aaa93d202fc",
  "release": "v2-c250",
  "collection": "rahbar_v2_c250",
  "answered_from_context": true,
@@ -25,14 +27,14 @@ $ kubectl exec -n rahbar api-6c5464c4b4-mrwcm -- python -c '<POST /api/ask>'
  "cache": "bypass",
  "guardrails": []
 }
-$ kubectl logs -n rahbar api-6c5464c4b4-mrwcm --tail=50 | grep '"kind": "trace"' | tail -1  (summarised)
+$ kubectl logs -n rahbar api-6c5464c4b4-sm24d --tail=50 | grep '"kind": "trace"' | tail -1  (summarised)
 {
- "trace_id": "321210607b154855a79ab1aa0c21f46f",
- "timestamp": "2026-11-27T02:34:21.372+00:00",
+ "trace_id": "e0741905174e4a6e995f0aaa93d202fc",
+ "timestamp": "2026-11-29T17:41:45.414+00:00",
  "release": "v2-c250",
  "collection": {
   "name": "rahbar_v2_c250",
-  "index_version": "20261127T004149Z",
+  "index_version": "20261129T171747Z",
   "chunk_size": 250,
   "chunk_overlap": 50
  },
@@ -45,5 +47,9 @@ $ kubectl logs -n rahbar api-6c5464c4b4-mrwcm --tail=50 | grep '"kind": "trace"'
  "guardrails": []
 }
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

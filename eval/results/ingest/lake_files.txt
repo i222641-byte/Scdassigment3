@@ -14,3 +14,5 @@ quarantine/20261127T003938Z/scanned-notice-garbled.txt
 quarantine/20261127T003938Z/scanned-notice-garbled.txt.reason.json
 quarantine/20261127T003938Z/student-handbook-2026-mirror.pdf
 quarantine/20261127T003938Z/student-handbook-2026-mirror.pdf.reason.json
+quarantine/20261129T171659Z/rehearsal-no-metadata.txt
+quarantine/20261129T171659Z/rehearsal-no-metadata.txt.reason.json

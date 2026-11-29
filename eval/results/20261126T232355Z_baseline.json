@@ -1236,8 +1236,8 @@
         "faithfulness_judged": 21,
         "judge_model": "llama3.2:3b",
         "judge_version": "v3-quote-verify",
-        "judge_human_agreement": null,
-        "judge_human_labels_compared": 0,
+        "judge_human_agreement": 0.7059,
+        "judge_human_labels_compared": 17,
         "abstention_correctness": 1.0,
         "false_abstention_rate": 0.25,
         "citation_validity": 0.8679,
@@ -3152,7 +3152,122 @@
             ],
             "answer_match": false
           }
-        ]
+        ],
+        "judge_agreement": {
+          "compared": 17,
+          "agreement": 0.7059,
+          "confusion": {
+            "judge_yes_human_yes": 12,
+            "judge_yes_human_no": 3,
+            "judge_no_human_yes": 2,
+            "judge_no_human_no": 0
+          },
+          "skipped_answer_changed": [],
+          "detail": [
+            {
+              "id": "g01",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g03",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g04",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g06",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g07",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g09",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g12",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g15",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g17",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g29",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g20",
+              "judge": true,
+              "human": false,
+              "agree": false
+            },
+            {
+              "id": "g27",
+              "judge": true,
+              "human": false,
+              "agree": false
+            },
+            {
+              "id": "g02",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g08",
+              "judge": false,
+              "human": true,
+              "agree": false
+            },
+            {
+              "id": "g19",
+              "judge": false,
+              "human": true,
+              "agree": false
+            },
+            {
+              "id": "g28",
+              "judge": true,
+              "human": false,
+              "agree": false
+            },
+            {
+              "id": "g30",
+              "judge": true,
+              "human": true,
+              "agree": true
+            }
+          ]
+        }
       }
     },
     {
@@ -4364,8 +4479,8 @@
         "faithfulness_judged": 21,
         "judge_model": "llama3.2:3b",
         "judge_version": "v3-quote-verify",
-        "judge_human_agreement": null,
-        "judge_human_labels_compared": 0,
+        "judge_human_agreement": 0.7059,
+        "judge_human_labels_compared": 17,
         "abstention_correctness": 1.0,
         "false_abstention_rate": 0.25,
         "citation_validity": 0.8679,
@@ -6280,7 +6395,122 @@
             ],
             "answer_match": false
           }
-        ]
+        ],
+        "judge_agreement": {
+          "compared": 17,
+          "agreement": 0.7059,
+          "confusion": {
+            "judge_yes_human_yes": 12,
+            "judge_yes_human_no": 3,
+            "judge_no_human_yes": 2,
+            "judge_no_human_no": 0
+          },
+          "skipped_answer_changed": [],
+          "detail": [
+            {
+              "id": "g01",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g03",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g04",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g06",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g07",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g09",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g12",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g15",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g17",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g29",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g20",
+              "judge": true,
+              "human": false,
+              "agree": false
+            },
+            {
+              "id": "g27",
+              "judge": true,
+              "human": false,
+              "agree": false
+            },
+            {
+              "id": "g02",
+              "judge": true,
+              "human": true,
+              "agree": true
+            },
+            {
+              "id": "g08",
+              "judge": false,
+              "human": true,
+              "agree": false
+            },
+            {
+              "id": "g19",
+              "judge": false,
+              "human": true,
+              "agree": false
+            },
+            {
+              "id": "g28",
+              "judge": true,
+              "human": false,
+              "agree": false
+            },
+            {
+              "id": "g30",
+              "judge": true,
+              "human": true,
+              "agree": true
+            }
+          ]
+        }
       }
     }
   ],
@@ -6295,7 +6525,7 @@
     "component.mrr": 0.7452,
     "component.ndcg@5": 0.7634,
     "e2e.faithfulness": 0.9048,
-    "e2e.judge_human_agreement": null,
+    "e2e.judge_human_agreement": 0.7059,
     "e2e.abstention_correctness": 1.0,
     "e2e.false_abstention_rate": 0.25,
     "e2e.citation_validity": 0.8679,

@@ -1,8 +1,10 @@
-# [C-fail] C2 release gate FAILING (bad candidate c60)
-# 2026-11-27 02:33:17 UTC  (minikube, namespace rahbar)
+[C-fail] C2 release gate FAILING (bad candidate c60)
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ python eval/gate.py --candidate eval/results/20261127T001656Z_candidate-c60.json --baseline eval/results/baseline.json; echo "exit status: $?"
+
 candidate  eval\results\20261127T001656Z_candidate-c60.json  (rahbar_v3_c60, release v3-c60-candidate)
 baseline   eval\results\baseline.json  (rahbar_v1)
 thresholds C:\Users\zurai\Downloads\Fall2026\Scd\i222641_i222429_a03\rahbar-starter\rahbar-starter\eval\gate.yaml
@@ -13,9 +15,12 @@ p95 latency (ms)              20111.5800  <= 45000                          pass
 abstention correctness            1.0000  >= 1.0 (baseline)                 pass
 citation validity                 0.9296  >= 0.7                            pass
 false abstention rate             0.2143  <= 0.4                            pass
-
 RELEASE GATE: FAIL
 exit status: 1
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

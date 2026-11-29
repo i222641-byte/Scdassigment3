@@ -1,17 +1,10 @@
-# [D1-4] D1 one full trace record (kubectl logs of an api pod, saved and paged) - page 4/5
-# 2026-11-27 02:36:51 UTC  (minikube, namespace rahbar)
+[D1-4] D1 one full trace record (kubectl logs of an api pod, saved and paged) - page 4/5
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
-$ fold -w 230 docs/report/shots/_work/d1_trace.json | sed -n '196,260p'
-            "score": 0.7701,
-            "superseded": false
-        },
-        {
-            "chunk_id": "b5ddfccf7b286ce49011",
-            "doc_id": "ug-academic-rules",
-            "source": "academic-rules-handbook-jun-2026.pdf",
-            "doc_version": "2026-06",
-            "page": 25,
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ fold -w 230 docs/report/shots/_work/d1_trace.json | sed -n '205,272p'
+
             "section": "5.3 Any deviation from Rule 5.2 above if necessitated by the",
             "score": 0.7226,
             "superseded": false
@@ -68,6 +61,22 @@ t in student must have passed all\nmaintained in each campus at a\nthe Universit
 heir distinguished performance.\nThe Dean's list will be issued and CGPA improves and equals or his/her degree program. The\ndisplayed after each semester and a exceeds the required minimum, Head of Department can allow\nrecogniti
 oncertificate will be issued. the Warning Count is reset to zero. registration in cases where there\nStudent's name is also placed on the\nis deficiency of one course. The\nUniversity's website. Only those\n12. Semester Registrati
 on Director of the campus can allow\nstudents are included in the list who\nhave completed the semester with Students are required to register registration in cases where there\nregular course load prescribed in the in Fall and Sp
+ring semesters and is deficiency of two courses.\nstudy plan. to pay the current semester fees. Students having a deficiency of\n[/EVIDENCE 5]\n\nQuestion: What minimum CGPA is required to avoid academic warning?\n\nAnswer the que
+stion in one or two sentences using the facts and exact figures in the evidence,\nset \"answered_from_context\" to true, and list the evidence blocks you used in \"citations\"\n(source, section and page copied from the block heade
+r).\nOnly when no evidence block contains information that answers the question, set \"answer\" to\n\"The documents I have do not cover this question.\", \"answered_from_context\" to false and\n\"citations\" to [].\n\"reasoning\" 
+= one short sentence. \"confidence\" = high, medium or low.\nReturn only the JSON object."
+    },
+    "model": {
+        "provider": "ollama",
+        "name": "llama3.2:3b",
+        "temperature": 0.2,
+        "seed": 42,
+        "top_k": 5,
+        "candidate_pool": 2,
 
-zurai@ZurainAwan MINGW64 ~/rahbar (a03)
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
 $ 
+
+

@@ -7,6 +7,9 @@ import re
 from pathlib import Path
 from typing import Any
 
+import charts
+from reportlab.platypus import Table
+
 HERE = Path(__file__).resolve().parent
 FILES: dict[str, str] = json.loads((HERE / "files.json").read_text(encoding="utf-8"))
 NOTES: dict[str, Any] = json.loads((HERE / "notes.json").read_text(encoding="utf-8"))
@@ -68,7 +71,7 @@ def sections(load, P, table, src, fmt, H1, H2, TITLE, BODY, SMALL, CELL) -> list
     o += [P("2. The five qualities of the paper's Table 2", H1), table([
         ["Quality", "What we measure", "Threshold", "Evidence (our runs)"],
         ["Adaptability", "a pipeline change (chunking) is built, tested and released without touching the live collection", "gate passes; recall@5 drop <= 2 pts",
-         f"c60 gate {'PASS' if bad['gate']['passed'] else 'FAIL'} (never released); c250 gate {'PASS' if good['gate']['passed'] else 'FAIL'} at citation 0.80, PASS after ConfigMap revision to 0.70, released; live eval {'PASS' if live['gate']['passed'] else 'FAIL'}"],
+         f"c60 gate {'PASS' if bad['gate']['passed'] else 'FAIL'} (stopped by the gate; later deployed on purpose only as the F3 undo demo); c250 gate {'PASS' if good['gate']['passed'] else 'FAIL'} at citation 0.80, PASS after ConfigMap revision to 0.70, released; live eval {'PASS' if live['gate']['passed'] else 'FAIL'}"],
         ["Monitorability", "top-1 similarity, abstention rate, cache hit rate, stage p95, injection flags", "abstention rate on in-domain <= 40%; injection flags logged",
          f"{tm['records']} traces: abstention {fmt(tm['abstention_rate'])}, median top-1 {fmt(tm['top1_similarity']['median'])}, injections flagged {tm['injection_attempts_flagged']}"],
         ["Observability", "every query has a trace with all D1 fields; prompt rebuildable", "100% of queries traced; rebuilt hash = stored hash",
@@ -127,7 +130,8 @@ def sections(load, P, table, src, fmt, H1, H2, TITLE, BODY, SMALL, CELL) -> list
             f"({nt['delta']['recall@5']:+}), MRR {nt['delta']['mrr']:+}, nDCG@5 {nt['delta']['ndcg@5']:+}, recall@3 {nt['delta']['recall@3']:+}. "
             f"By category, recall@5 is {b1['component']['by_category'].get('answerable', {}).get('recall@5')} on answerable and "
             f"{b1['component']['by_category'].get('hard', {}).get('recall@5')} on hard questions. "
-            f"Judge (v3, quote-and-verify) agreement with our 17 hand labels: {fmt(b1['e2e'].get('judge_human_agreement'))}; "
+            f"Judge (v3, quote-and-verify) agreement with the {b1['e2e']['judge_human_labels_compared']} labelled answers: {fmt(b1['e2e']['judge_human_agreement'])} "
+            f"(confusion {json.dumps(b1['e2e']['judge_agreement']['confusion'])}: it caught none of the 3 unsupported answers); "
             f"the first judge (v1) agreed on {NOTES['judge_v1_agreement']}."),
           P("<b>Stochasticity.</b> " + NOTES["stochasticity"]), src(FILES["baseline"], FILES["baseline_v0"])]
 
@@ -141,6 +145,8 @@ def sections(load, P, table, src, fmt, H1, H2, TITLE, BODY, SMALL, CELL) -> list
                           f"{fmt(cb_['value'])} {'ok' if cb_['passed'] else 'FAIL'}"])
     o += [P("Part C: one change (chunk size 400/80 -> 250/50) and the release gate", H2),
           table(rows, [5.5, 3.2, 3.2, 3.2]), table(gate_rows, [4.4, 5.0, 3.0, 3.0]),
+          charts.quality(b1, good["runs"][0], bad["runs"][0]),
+          P("<b>Figure 1.</b> Quality metrics (0-1) of baseline, candidate c250 and bad candidate c60; same values as the table above.", SMALL),
           P("<b>Gate thresholds</b> (ConfigMap rahbar-gate): " + NOTES["gate_justification"]),
           P("<b>Release decision.</b> " + NOTES["release_decision"]),
           src(FILES["cand_good"], FILES["cand_bad"], "eval/results/k8s/09_gate_configmap_*.log")]
@@ -156,7 +162,7 @@ def sections(load, P, table, src, fmt, H1, H2, TITLE, BODY, SMALL, CELL) -> list
             f"prompt from the vector store: {NOTES['trace_rebuild']}"),
           table([["trace window metric", "value"],
                  ["records", tm["records"]], ["top-1 similarity min / median / max", f"{fmt(tm['top1_similarity']['min'])} / {fmt(tm['top1_similarity']['median'])} / {fmt(tm['top1_similarity']['max'])}"],
-                 ["abstention rate", fmt(tm["abstention_rate"])], ["cache hit rate", fmt(tm["cache_hit_rate"])],
+                 ["abstention rate", fmt(tm["abstention_rate"])], ["cache hit rate (hits / cache lookups; the rest bypass the cache)", f"{fmt(tm['cache_hit_rate'])} ({tm['cache']['hit']} of {tm['cache']['hit'] + tm['cache']['miss']}; {tm['cache']['bypass']} bypassed)"],
                  ["p95 ms: embed / retrieve / generate / total", " / ".join(fmt(tm["p95_latency_ms_by_stage"].get(s)) for s in ("embed", "retrieve", "generate", "total"))],
                  ["injection attempts flagged (query / retrieval)", f"{tm['injection_attempts_flagged']} {json.dumps(tm['injection_by_stage'])}"],
                  ["grounding-rail suppressions", tm["grounding_suppressions"]]], [8, 9]),
@@ -169,6 +175,8 @@ def sections(load, P, table, src, fmt, H1, H2, TITLE, BODY, SMALL, CELL) -> list
                  ["before (E2)", cov0["golden_size"], cov0["covered"], fmt(cov0["share"]), "FAIL (exit 1)" if not cov0["passed"] else "PASS"],
                  ["after +8 questions (E4)", cov1["golden_size"], cov1["covered"], fmt(cov1["share"]), "PASS (exit 0)" if cov1["passed"] else "FAIL"]],
                 [4, 2, 3, 2, 3]),
+          Table([[charts.histogram(tm), charts.coverage(cov0, cov1)]], colWidths=[255, 255], hAlign="LEFT"),
+          P("<b>Figure 2.</b> Left: top-1 similarity over the trace window (Part D). Right: query coverage before and after E4.", SMALL),
           P(f"Threshold tau = {cov0['tau']} = 10th percentile of paraphrase-pair similarity (a test asks essentially the same question). "
             f"The midpoint rule ({cov0['tau_derivation']['midpoint_rejected']}) was rejected: it counted 7 of 12 off-topic queries as covered "
             "because they share words like <i>fee</i> and <i>semester</i>. " + NOTES["uncovered_topics"]),

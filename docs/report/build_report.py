@@ -76,7 +76,8 @@ def fmt(v: Any, nd: int = 3) -> str:
 # Appendix: real terminal-window screenshots taken by docs/report/shoot.py (label, caption).
 SHOTS = [
     ("A1", "A1 - verification report for Batch B (pass/fail per check, with reasons)"),
-    ("A2", "A2 - second ingestion run on an unchanged corpus: 0 chunks embedded; chunk count by doc id"),
+    ("A2", "A2 - second ingestion run on an unchanged corpus: 0 chunks embedded"),
+    ("A2-counts-*", "A2 - chunk count by document id"),
     ("B", "B - evaluation summary with all three levels (module, component, end-to-end) and stochasticity"),
     ("C-fail", "C2 - release gate failing (bad candidate c60)"),
     ("C-pass", "C2 - release gate passing (released c250, live run after Batch B)"),
@@ -85,13 +86,15 @@ SHOTS = [
     ("E-before", "E2 - coverage before adding the new golden questions"),
     ("E-after", "E4 - coverage after adding the new golden questions"),
     ("F1-*", "F1 - kubectl get all,pvc,configmap,cronjob,job -n rahbar"),
-    ("F2-ingest", "F2 - logs of a completed ingestion Job"),
-    ("F2-eval", "F2 - logs of a completed evaluation Job (exit status = release gate)"),
+    ("F2-ingest-*", "F2 - logs of a completed ingestion Job"),
+    ("F2-eval-*", "F2 - logs of a completed evaluation Job (exit status = release gate)"),
     ("F2-configmap", "F2 - gate result changing after a ConfigMap edit, same image"),
+    ("F3-0-candidate", "F3 - candidate as a second Deployment with its own Service and collection"),
     ("F3-1-release", "F3 - bad release rolled out (maxUnavailable 0), kubectl rollout status"),
     ("F3-2-trace-bad", "F3 - trace during the bad release shows collection rahbar_v3_c60"),
     ("F3-3-undo", "F3 - kubectl rollout undo and kubectl rollout status"),
     ("F3-4-trace-after", "F3 - trace after the undo shows the previous collection and embedding version"),
+    ("F4-*", "F4 - metrics endpoint through kubectl port-forward"),
 ]
 
 
@@ -103,11 +106,11 @@ def appendix() -> list[Any]:
         return []
     out: list[Any] = [NextPageTemplate("landscape"), PageBreak(),
                       P("Appendix: screenshots (not counted in the 8 pages)", H1),
-                      P("Each screenshot is a real Git Bash terminal window on our laptop, showing the command "
-                        "and its output against our minikube cluster (namespace rahbar). They were taken with "
-                        "docs/report/shoot.py, which opens the terminal, runs the commands live and saves the "
-                        "window. Long output (the full trace record and the trace tool) is saved to a file once "
-                        "and paged with fold | sed -n, so nothing is cropped; each page shows its command.", SMALL)]
+                      P("Each screenshot is a Git Bash terminal window on our laptop, against our minikube cluster "
+                        "(namespace rahbar). docs/report/shoot.py opens an interactive Git Bash, types each command at "
+                        "its prompt and saves the window. Long output is redirected to a file once and shown page by "
+                        "page with fold | sed -n; every page shows its command. a2_demo.sh unchanged prints filtered "
+                        "Job log lines; the full logs are in eval/results/k8s/.", SMALL)]
     lw, lh = landscape(A4)
     maxw, maxh = lw - 3 * cm, lh - 4.0 * cm
     for pat, caption in SHOTS:

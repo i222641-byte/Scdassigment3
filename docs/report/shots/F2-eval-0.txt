@@ -1,0 +1,17 @@
+[F2-eval-0] F2 logs of a completed evaluation Job (kubectl apply -f k8s/eval-job.yaml)
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ kubectl get job eval -n rahbar; kubectl logs -n rahbar job/eval > docs/report/shots/_work/f2_eval.txt; wc -l docs/report/shots/_work/f2_eval.txt
+
+NAME   STATUS     COMPLETIONS   DURATION   AGE
+eval   Complete   1/1           21m        25m
+97 docs/report/shots/_work/f2_eval.txt
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

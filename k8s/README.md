@@ -18,7 +18,7 @@ re-applied while the old one exists.
 ## 1. Cluster and model (once)
 
 ```bash
-minikube start --driver=docker --cni=calico --memory=6144 --cpus=4
+minikube start --driver=docker --cni=calico --memory=6656 --cpus=4
 minikube addons enable metrics-server
 minikube addons enable ingress
 # Ollama on the laptop, listening on all interfaces (the pods reach it at host.minikube.internal)
@@ -29,7 +29,8 @@ ollama pull llama3.2:3b && ollama pull nomic-embed-text
 ## 2. Images (built inside minikube, tagged by version, never `:latest`)
 
 ```bash
-for i in api indexer eval ui; do minikube image build -t rahbar-$i:3.0.0 $i; done
+for i in api eval;   do minikube image build -t rahbar-$i:3.0.2 $i; done   # tags match the manifests
+for i in indexer ui; do minikube image build -t rahbar-$i:3.0.0 $i; done
 ```
 
 ## 3. Apply the manifests, in this order
@@ -97,3 +98,18 @@ scripts/k8s_collect.sh     # /ops/results -> eval/results, /ops/traces -> traces
 
 Set from `kubectl top pods` measurements taken during ingestion and evaluation; the numbers
 and the reasoning are in `docs/RAGOPS.md` (F5) and the raw output in `eval/results/k8s/`.
+
+## Demo: restart, live eval, trace, unseen batch
+
+```bash
+minikube start      # state is kept; api pods may CrashLoopBackOff for ~1-2 min until Chroma is up
+kubectl get pods -n rahbar                                  # wait for api 1/1 x3, chroma-0 1/1
+scripts/k8s_job.sh k8s/eval-job.yaml                        # ~20 min on a CPU-only laptop: start it first
+scripts/release_demo.sh ask "What minimum CGPA is required to avoid academic warning?"
+kubectl exec -n rahbar deploy/api -- python -m app.trace_tool <trace_id>
+
+# unseen documents (PDF/HTML/TXT need metadata; Markdown may use front matter)
+python scripts/make_index.py DIR --source "demo batch" --version 2026-11
+scripts/k8s_load_batch.sh demo DIR
+scripts/k8s_job.sh k8s/jobs/ingest-job.yaml
+```

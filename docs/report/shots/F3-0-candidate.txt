@@ -1,0 +1,29 @@
+[F3-0-candidate] F3 candidate: second Deployment with its own Service and collection
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ kubectl get deployment,service api-candidate -n rahbar
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api-candidate   1/1     1            1           53s
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+service/api-candidate   ClusterIP   10.109.216.165   <none>        80/TCP    2d18h
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ kubectl describe deployment api-candidate -n rahbar | grep -A4 Environment:
+
+    Environment:
+      RELEASE:            v2-c250-candidate
+      CHROMA_COLLECTION:  rahbar_v2_c250
+    Mounts:
+      /ops from ops (rw)
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

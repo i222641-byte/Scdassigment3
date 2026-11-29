@@ -1,0 +1,17 @@
+[F2-ingest-0] F2 logs of a completed ingestion Job (the only writer to Chroma)
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ kubectl get job ingest-run -n rahbar; kubectl logs -n rahbar job/ingest-run > docs/report/shots/_work/f2_ingest.txt; wc -l docs/report/shots/_work/f2_ingest.txt
+
+NAME         STATUS     COMPLETIONS   DURATION   AGE
+ingest-run   Complete   1/1           5s         3m42s
+58 docs/report/shots/_work/f2_ingest.txt
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

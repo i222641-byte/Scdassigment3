@@ -1,0 +1,82 @@
+[F4-2] F4 metrics endpoint through kubectl port-forward - page 2/3
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ fold -w 200 docs/report/shots/_work/f4_metrics.txt | sed -n '69,136p'
+
+rahbar_request_seconds_bucket{le="60.0",path="/readyz"} 25.0
+rahbar_request_seconds_bucket{le="+Inf",path="/readyz"} 25.0
+rahbar_request_seconds_count{path="/readyz"} 25.0
+rahbar_request_seconds_sum{path="/readyz"} 0.6099460949997138
+# HELP rahbar_request_seconds_created HTTP request latency
+# TYPE rahbar_request_seconds_created gauge
+rahbar_request_seconds_created{path="/healthz"} 1.7959740909796474e+09
+rahbar_request_seconds_created{path="/readyz"} 1.7959740916772656e+09
+# HELP rahbar_retrieval_seconds Vector retrieval latency
+# TYPE rahbar_retrieval_seconds histogram
+rahbar_retrieval_seconds_bucket{le="0.01"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.05"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.1"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.25"} 0.0
+rahbar_retrieval_seconds_bucket{le="0.5"} 0.0
+rahbar_retrieval_seconds_bucket{le="1.0"} 0.0
+rahbar_retrieval_seconds_bucket{le="2.0"} 0.0
+rahbar_retrieval_seconds_bucket{le="+Inf"} 0.0
+rahbar_retrieval_seconds_count 0.0
+rahbar_retrieval_seconds_sum 0.0
+# HELP rahbar_retrieval_seconds_created Vector retrieval latency
+# TYPE rahbar_retrieval_seconds_created gauge
+rahbar_retrieval_seconds_created 1.7959740895847442e+09
+# HELP rahbar_generation_seconds LLM generation latency
+# TYPE rahbar_generation_seconds histogram
+rahbar_generation_seconds_bucket{le="0.1"} 0.0
+rahbar_generation_seconds_bucket{le="0.5"} 0.0
+rahbar_generation_seconds_bucket{le="1.0"} 0.0
+rahbar_generation_seconds_bucket{le="2.0"} 0.0
+rahbar_generation_seconds_bucket{le="5.0"} 0.0
+rahbar_generation_seconds_bucket{le="10.0"} 0.0
+rahbar_generation_seconds_bucket{le="30.0"} 0.0
+rahbar_generation_seconds_bucket{le="60.0"} 0.0
+rahbar_generation_seconds_bucket{le="+Inf"} 0.0
+rahbar_generation_seconds_count 0.0
+rahbar_generation_seconds_sum 0.0
+# HELP rahbar_generation_seconds_created LLM generation latency
+# TYPE rahbar_generation_seconds_created gauge
+rahbar_generation_seconds_created 1.7959740895847714e+09
+# HELP rahbar_cache_hits_total Semantic cache hits
+# TYPE rahbar_cache_hits_total counter
+rahbar_cache_hits_total 0.0
+# HELP rahbar_cache_hits_created Semantic cache hits
+# TYPE rahbar_cache_hits_created gauge
+rahbar_cache_hits_created 1.7959740895847883e+09
+# HELP rahbar_cache_misses_total Semantic cache misses
+# TYPE rahbar_cache_misses_total counter
+rahbar_cache_misses_total 0.0
+# HELP rahbar_cache_misses_created Semantic cache misses
+# TYPE rahbar_cache_misses_created gauge
+rahbar_cache_misses_created 1.795974089584796e+09
+# HELP rahbar_abstentions_total Questions answered_from_context=false
+# TYPE rahbar_abstentions_total counter
+rahbar_abstentions_total 0.0
+# HELP rahbar_abstentions_created Questions answered_from_context=false
+# TYPE rahbar_abstentions_created gauge
+rahbar_abstentions_created 1.7959740895848017e+09
+# HELP rahbar_fallbacks_total LLM validation failures that used the canned fallback
+# TYPE rahbar_fallbacks_total counter
+rahbar_fallbacks_total 0.0
+# HELP rahbar_fallbacks_created LLM validation failures that used the canned fallback
+# TYPE rahbar_fallbacks_created gauge
+rahbar_fallbacks_created 1.7959740895848064e+09
+# HELP rahbar_top1_similarity Cosine similarity of the best retrieved chunk per query (before the relevance floor)
+# TYPE rahbar_top1_similarity histogram
+rahbar_top1_similarity_bucket{le="0.3"} 0.0
+rahbar_top1_similarity_bucket{le="0.4"} 0.0
+rahbar_top1_similarity_bucket{le="0.5"} 0.0
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

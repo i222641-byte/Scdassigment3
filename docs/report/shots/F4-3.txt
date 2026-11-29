@@ -1,0 +1,47 @@
+[F4-3] F4 metrics endpoint through kubectl port-forward - page 3/3
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ fold -w 200 docs/report/shots/_work/f4_metrics.txt | sed -n '137,204p'
+
+rahbar_top1_similarity_bucket{le="0.55"} 0.0
+rahbar_top1_similarity_bucket{le="0.6"} 0.0
+rahbar_top1_similarity_bucket{le="0.65"} 0.0
+rahbar_top1_similarity_bucket{le="0.7"} 0.0
+rahbar_top1_similarity_bucket{le="0.75"} 0.0
+rahbar_top1_similarity_bucket{le="0.8"} 0.0
+rahbar_top1_similarity_bucket{le="0.85"} 0.0
+rahbar_top1_similarity_bucket{le="0.9"} 0.0
+rahbar_top1_similarity_bucket{le="1.0"} 0.0
+rahbar_top1_similarity_bucket{le="+Inf"} 0.0
+rahbar_top1_similarity_count 0.0
+rahbar_top1_similarity_sum 0.0
+# HELP rahbar_top1_similarity_created Cosine similarity of the best retrieved chunk per query (before the relevance floor)
+# TYPE rahbar_top1_similarity_created gauge
+rahbar_top1_similarity_created 1.7959740895848126e+09
+# HELP rahbar_stage_seconds Latency per query-pipeline stage
+# TYPE rahbar_stage_seconds histogram
+# HELP rahbar_injection_flagged_total Injection attempts flagged by the guardrail
+# TYPE rahbar_injection_flagged_total counter
+# HELP rahbar_queries_total Queries answered, by outcome
+# TYPE rahbar_queries_total counter
+# HELP rahbar_tokens_in_total Input tokens sent to the LLM
+# TYPE rahbar_tokens_in_total counter
+rahbar_tokens_in_total 0.0
+# HELP rahbar_tokens_in_created Input tokens sent to the LLM
+# TYPE rahbar_tokens_in_created gauge
+rahbar_tokens_in_created 1.7959740895848525e+09
+# HELP rahbar_tokens_out_total Output tokens received from the LLM
+# TYPE rahbar_tokens_out_total counter
+rahbar_tokens_out_total 0.0
+# HELP rahbar_tokens_out_created Output tokens received from the LLM
+# TYPE rahbar_tokens_out_created gauge
+rahbar_tokens_out_created 1.7959740895848577e+09
+
+
+zurai@ZurainAwan MINGW64 ~/Downloads/Fall2026/Scd/i222641_i222429_a03/rahbar-starter/rahbar-starter (a03)
+
+$ 
+
+

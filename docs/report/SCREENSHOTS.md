@@ -9,10 +9,10 @@ python docs/report/shoot.py            # all captures, in order (F3 does a real 
 python docs/report/shoot.py F3 D1 D2   # only some
 ```
 
-`shoot.py` opens a terminal window per capture, prints the prompt and command, runs it, and
-saves the window with Win32 `PrintWindow`. The text of each session is kept next to it as
-`<label>.txt`. Long output (the full trace record and the trace tool) is saved to a file once and
-paged with `fold | sed -n`, so no screenshot is cropped; every page shows the command that printed it.
+`shoot.py` opens an interactive Git Bash window per capture, types the commands at its ordinary
+prompt and saves the window with Win32 `PrintWindow`. The session text is kept as `<label>.txt`.
+Long output is redirected to a file once and shown page by page with `fold | sed -n`; every page
+shows its command. `a2_demo.sh unchanged` prints filtered Job log lines (full log: `eval/results/k8s/`).
 
 | Label | What | Command(s) |
 |---|---|---|
