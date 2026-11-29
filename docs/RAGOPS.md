@@ -104,6 +104,6 @@ Thresholds live in `k8s/base/configmap-gate.yaml` (mounted into the eval and gat
 question losing half its targets costs 1.8); faithfulness >= 0.80 (baseline 0.905 minus a margin
 for a judge whose agreement with our labels is 0.71); p95 <= 45 s (baseline 37.8 s + 20%);
 abstention correctness >= baseline (1.0); false abstention <= 0.40; raw citation validity >= 0.70
-(revised from 0.80 **after** seeing candidate c250: served citations are always valid after
-grounded repair, and every user-facing metric of c250 improved; under the original gate c250
+(revised from 0.80 **after** seeing candidate c250: faithfulness, MRR, false abstention and
+latency of c250 improved, but served citation validity fell 0.947 -> 0.881; under the original gate c250
 would have been rejected; we record this as a human override).
